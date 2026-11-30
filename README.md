@@ -6,7 +6,7 @@ Hecho con Astro 7 (SSR, adaptador Node), React 19, Tailwind 4, shadcn/ui y d3-ge
 ```bash
 pnpm install
 pnpm dev                    # http://localhost:4321
-pnpm build && node dist/server/entry.mjs
+pnpm build              # despliegue: Netlify (adaptador @astrojs/netlify, ver netlify.toml)
 ```
 
 ## Fuente de datos

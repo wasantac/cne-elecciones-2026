@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  # package.json requires Node >= 22.23.4
+  NODE_VERSION = "24"
+  # RESULTS_SOURCE = "mock"   # descomenta para modo demostración

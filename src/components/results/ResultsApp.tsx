@@ -224,8 +224,8 @@ export default function ResultsApp({
               </div>
               <p className="mb-2 text-xs text-muted-foreground">
                 {office.id === "prefectos"
-                  ? "Color = organización que va primera. Toque una provincia para filtrar."
-                  : "Cada punto es una alcaldía; color = organización que va primera."}
+                  ? "Color = organización que va primera. Toque una provincia para acercar y filtrar."
+                  : "Cada punto es una alcaldía; color = organización que va primera. Toque una provincia para acercar."}
               </p>
               <EcuadorMap
                 office={office.id}

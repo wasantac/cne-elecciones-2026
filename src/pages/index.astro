@@ -1,0 +1,22 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import ResultsApp from "@/components/results/ResultsApp";
+import { getSnapshot } from "@/lib/providers";
+
+export const prerender = false;
+
+// Server-render the first snapshot so the page is useful before JS loads.
+const initial = await getSnapshot();
+const sp = Astro.url.searchParams;
+const initialQuery = Object.fromEntries(
+  ["d", "p", "q", "o", "lugar"].flatMap((k) => (sp.has(k) ? [[k, sp.get(k) ?? ""]] : [])),
+);
+Astro.response.headers.set("cache-control", "public, max-age=15, stale-while-revalidate=30");
+---
+
+<Layout
+  title="Resultados Elecciones Seccionales 2026 · Ecuador"
+  description="Resultados en vivo de prefecturas y alcaldías de Ecuador (29 de noviembre de 2026), con mapa interactivo, búsqueda y contiendas reñidas."
+>
+  <ResultsApp client:load initial={initial} initialQuery={initialQuery} />
+</Layout>

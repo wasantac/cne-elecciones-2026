@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import ResultsApp from "@/components/results/ResultsApp";
 import { getSnapshot } from "@/lib/providers";
+import { liveCacheHeaders } from "@/lib/cache-headers";
 
 export const prerender = false;
 
@@ -11,7 +12,11 @@ const sp = Astro.url.searchParams;
 const initialQuery = Object.fromEntries(
   ["d", "p", "q", "o", "lugar"].flatMap((k) => (sp.has(k) ? [[k, sp.get(k) ?? ""]] : [])),
 );
-Astro.response.headers.set("cache-control", "public, max-age=15, stale-while-revalidate=30");
+for (const [k, v] of Object.entries(liveCacheHeaders(Boolean(initial.data) && !initial.stale))) {
+  Astro.response.headers.set(k, v);
+}
+// The HTML embeds the filters from the query string, so cache one copy per filter combination.
+Astro.response.headers.set("netlify-vary", "query=d|p|q|o|lugar");
 ---
 
 <Layout

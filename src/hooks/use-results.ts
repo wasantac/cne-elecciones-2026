@@ -29,7 +29,7 @@ export function useResults(initial: SnapshotResult): ResultsState {
     ctrl.current = c;
     setLoading(true);
     try {
-      const res = await fetch("/api/resultados.json", { signal: c.signal, cache: "no-store" });
+      const res = await fetch("/api/resultados.json", { signal: c.signal });
       const json = (await res.json()) as SnapshotResult;
       setState((prev) => ({
         data: json.data ?? prev.data,
